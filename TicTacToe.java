@@ -46,13 +46,28 @@ public class TicTacToe {
         return new int[]{row, col};
     }
 
+    static boolean isValidMove(int row, int col) {
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Invalid move! Slot out of bounds.");
+            return false;
+        }
+        if (board[row][col] != '-') {
+            System.out.println("Invalid move! Cell already occupied.");
+            return false;
+        }
+        return true;
+    }
+
     public static void main(String[] args) {
         initBoard();
         printBoard();
 
         for (int turn = 0; turn < 9; turn++) {
-            int slot = getUserInput();
-            int[] index = getIndex(slot);
+            int[] index;
+            do {
+                int slot = getUserInput();
+                index = getIndex(slot);
+            } while (!isValidMove(index[0], index[1]));
 
             placeMark(index[0], index[1]);
             printBoard();
