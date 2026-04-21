@@ -40,16 +40,21 @@ public class TicTacToe {
         return sc.nextInt();
     }
 
+    static int[] getIndex(int slot) {
+        int row = (slot - 1) / 3;
+        int col = (slot - 1) % 3;
+        return new int[]{row, col};
+    }
+
     public static void main(String[] args) {
         initBoard();
         printBoard();
 
         for (int turn = 0; turn < 9; turn++) {
             int slot = getUserInput();
-            int row = (slot - 1) / 3;
-            int col = (slot - 1) % 3;
+            int[] index = getIndex(slot);
 
-            placeMark(row, col);
+            placeMark(index[0], index[1]);
             printBoard();
             switchPlayer();
         }
