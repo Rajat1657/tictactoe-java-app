@@ -4,6 +4,7 @@ public class TicTacToe {
 
     static char[][] board = new char[3][3];
     static char currentPlayer = 'X';
+    static Scanner sc = new Scanner(System.in);
 
     static void initBoard() {
         for (int i = 0; i < 3; i++)
@@ -34,16 +35,19 @@ public class TicTacToe {
             currentPlayer = 'X';
     }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    static int getUserInput() {
+        System.out.println("Player " + currentPlayer + ", enter a slot (1-9):");
+        return sc.nextInt();
+    }
 
+    public static void main(String[] args) {
         initBoard();
         printBoard();
 
         for (int turn = 0; turn < 9; turn++) {
-            System.out.println("Player " + currentPlayer + ", enter row (1-3) and column (1-3):");
-            int row = sc.nextInt() + 1;
-            int col = sc.nextInt() + 1;
+            int slot = getUserInput();
+            int row = (slot - 1) / 3;
+            int col = (slot - 1) % 3;
 
             placeMark(row, col);
             printBoard();
